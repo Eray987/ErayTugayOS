@@ -1,0 +1,40 @@
+# Build directories
+.build/
+output/
+dl/
+
+# Disk images and backups
+*.img
+*.vdi
+*.vmdk
+*.tar.gz
+*.ext2
+*.ext4
+*.vfat
+bzImage
+
+# Compiled kernel files
+*.ko
+*.o
+*.mod
+*.mod.c
+*.cmd
+Module.symvers
+modules.order
+
+# Compiled test program
+/rootfs-overlay/usr/bin/test-hello-kernel
+
+# Local configuration and secrets
+.env
+.env.*
+*.key
+*.pem
+*.bak
+
+# Editor and temporary files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

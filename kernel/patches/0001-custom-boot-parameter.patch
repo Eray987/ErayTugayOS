@@ -1,0 +1,32 @@
+--- a/init/main.c
++++ b/init/main.c
+@@ -898,12 +898,29 @@
+ #endif
+ #endif
+ }
++static int raif_debug_enabled;
++
++static int __init raif_debug_setup(char *str)
++{
++	if (str && str[0] == '1')
++		raif_debug_enabled = 1;
++	else
++		raif_debug_enabled = 0;
++
++	printk(KERN_INFO "raif_debug set to %d\n", raif_debug_enabled);
++
++	return 1;
++}
++
++__setup("raif_debug=", raif_debug_setup);
+ 
+ asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
+ void start_kernel(void)
+ {
++
+ 	char *command_line;
+ 	char *after_dashes;
++        printk(KERN_INFO "ErayTugay custom kernel boot message: Hello from kernel boot!\n");
+ 
+ 	set_task_stack_end_magic(&init_task);
+ 	smp_setup_processor_id();

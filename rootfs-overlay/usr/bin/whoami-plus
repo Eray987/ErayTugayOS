@@ -1,0 +1,18 @@
+#!/bin/sh
+
+USER_NAME=$(whoami)
+HOSTNAME_NAME=$(hostname)
+
+UPTIME_SECONDS=$(cut -d. -f1 /proc/uptime)
+UPTIME_MINUTES=$((UPTIME_SECONDS / 60))
+
+IP_ADDR=$(ip -4 addr show | awk '/inet / && $2 !~ /^127/ {print $2}' | cut -d/ -f1 | head -n 1)
+
+if [ -z "$IP_ADDR" ]; then
+    IP_ADDR="No network"
+fi
+
+echo "User: $USER_NAME"
+echo "Hostname: $HOSTNAME_NAME"
+echo "Uptime: $UPTIME_MINUTES min"
+echo "IP: $IP_ADDR"

@@ -1,0 +1,17 @@
+#!/bin/sh
+
+case "$1" in
+  start)
+    echo "Starting eth0 network with DHCP..."
+    sleep 3
+    ifconfig eth0 up
+    sleep 2
+    udhcpc -i eth0 -q -n
+    ;;
+  stop)
+    echo "Stopping eth0 network..."
+    ifconfig eth0 down
+    ;;
+esac
+
+exit 0

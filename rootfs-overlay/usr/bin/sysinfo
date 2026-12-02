@@ -1,0 +1,37 @@
+#!/bin/sh
+
+HOSTNAME_NAME=$(hostname)
+KERNEL_VERSION=$(uname -r)
+ARCH=$(uname -m)
+
+CPU_MODEL=$(grep -m1 "model name" /proc/cpuinfo 2>/dev/null | cut -d: -f2 | sed 's/^ //')
+if [ -z "$CPU_MODEL" ]; then
+    CPU_MODEL=$(grep -m1 "Processor" /proc/cpuinfo 2>/dev/null | cut -d: -f2 | sed 's/^ //')
+fi
+if [ -z "$CPU_MODEL" ]; then
+    CPU_MODEL="Unknown"
+fi
+
+MEM_TOTAL=$(grep -m1 "MemTotal" /proc/meminfo 2>/dev/null | awk '{print $2 " " $3}')
+MEM_FREE=$(grep -m1 "MemAvailable" /proc/meminfo 2>/dev/null | awk '{print $2 " " $3}')
+if [ -z "$MEM_FREE" ]; then
+    MEM_FREE=$(grep -m1 "MemFree" /proc/meminfo 2>/dev/null | awk '{print $2 " " $3}')
+fi
+
+if [ -z "$MEM_TOTAL" ]; then
+    MEM_TOTAL="Unknown"
+fi
+
+if [ -z "$MEM_FREE" ]; then
+    MEM_FREE="Unknown"
+fi
+
+echo "System Information"
+echo "------------------"
+echo "Hostname: $HOSTNAME_NAME"
+echo "Kernel: $KERNEL_VERSION"
+echo "Architecture: $ARCH"
+echo "CPU: $CPU_MODEL"
+echo "Memory Total: $MEM_TOTAL"
+echo "Memory Available: $MEM_FREE"
+

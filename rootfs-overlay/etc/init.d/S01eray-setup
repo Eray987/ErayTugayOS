@@ -1,0 +1,18 @@
+#!/bin/sh
+
+case "$1" in
+  start)
+    echo "Setting hostname to ErayTugay..."
+    hostname ErayTugay
+
+    if [ ! -d /proc ]; then
+        mkdir -p /proc
+    fi
+
+    if ! mountpoint -q /proc 2>/dev/null; then
+        mount -t proc proc /proc
+    fi
+    ;;
+esac
+
+exit 0

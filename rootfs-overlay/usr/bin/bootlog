@@ -1,0 +1,12 @@
+#!/bin/sh
+
+echo "Recent boot messages:"
+echo "---------------------"
+
+if [ -f /var/log/messages ]; then
+    tail -n 20 /var/log/messages
+elif [ -f /var/log/syslog ]; then
+    tail -n 20 /var/log/syslog
+else
+    dmesg | tail -n 20
+fi

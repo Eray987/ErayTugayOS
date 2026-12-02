@@ -1,0 +1,12 @@
+#!/bin/sh
+
+case "$1" in
+  start)
+    echo "Setting keyboard layout to Turkish Q..."
+    if command -v loadkeys >/dev/null 2>&1; then
+        loadkeys trq
+    fi
+    ;;
+esac
+
+exit 0
